@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "buildCommand": "cd backend && npm install",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/backend/api/index.js" }
+  ]
+}
