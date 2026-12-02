@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User & Account Management - Aasha Restaurant Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" type="image/png" href="../assets/images/aasha-logo.png">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <img src="../assets/images/aasha-logo.png" alt="Aasha Restaurant" class="sidebar-brand-logo">
+        <div class="brand-info">
+          <h1>Admin Portal</h1>
+          <span>Aasha Restaurant</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main Menu</div>
+        <a href="index.html" class="nav-link">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="foods.html" class="nav-link">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Food Management</span>
+        </a>
+        <a href="users.html" class="nav-link active">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>User Management</span>
+        </a>
+        <a href="orders.html" class="nav-link">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>Order Management</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-user-card">
+          <div class="admin-avatar">A</div>
+          <div class="admin-meta">
+            <div class="admin-meta-name">Admin User</div>
+            <div class="admin-meta-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+          <h2 class="page-title">User & Account Management</h2>
+        </div>
+        <div class="topbar-right">
+          <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        
+        <!-- Filter and Search Toolbar -->
+        <div class="card" style="padding:16px 20px;">
+          <div class="toolbar-bar" style="margin-bottom:0;">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="user-search-input" placeholder="Search by name, username, email or phone...">
+            </div>
+
+            <div class="filter-group">
+              <select id="user-role-filter" class="select-filter">
+                <option value="all">All Roles</option>
+                <option value="admin">Admins Only</option>
+                <option value="customer">Customers Only</option>
+              </select>
+
+              <select id="user-status-filter" class="select-filter">
+                <option value="all">All Account Status</option>
+                <option value="active">Active Only</option>
+                <option value="deactivated">Deactivated Only</option>
+              </select>
+
+              <button onclick="resetUserFilters()" class="btn btn-secondary btn-sm" title="Clear Filters">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="table-container" style="border:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>User Profile</th>
+                  <th>Contact Information</th>
+                  <th>System Role</th>
+                  <th>Status</th>
+                  <th>Total Orders</th>
+                  <th>Lifetime Spend</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body">
+                <tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">Loading users...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div id="users-pagination" class="pagination-wrapper"></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: VIEW USER DETAILS & ORDER HISTORY -->
+  <div id="user-details-modal-overlay" class="modal-overlay">
+    <div class="modal-card" style="max-width: 750px;">
+      <div class="modal-header">
+        <h3 id="details-modal-title" class="modal-title">User Profile & Order History</h3>
+        <button class="modal-close-btn" onclick="closeUserDetailsModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- User Profile Summary Header -->
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:18px; margin-bottom:20px; display:flex; gap:16px; align-items:center;">
+          <div id="details-avatar" style="width:52px; height:52px; border-radius:50%; background:var(--primary); color:white; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center;">
+            U
+          </div>
+          <div style="flex:1;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <h3 id="details-name" style="font-size:16px; font-weight:700;">Customer Name</h3>
+              <span id="details-role-badge" class="badge">Role</span>
+              <span id="details-status-badge" class="badge">Status</span>
+            </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:3px; display:flex; gap:16px; flex-wrap:wrap;">
+              <span>Username: <strong id="details-username">username</strong></span>
+              <span>Email: <strong id="details-email">email@example.lk</strong></span>
+              <span>Phone: <strong id="details-phone">07XXXXXXXX</strong></span>
+            </div>
+            <div style="font-size:11px; color:#94a3b8; margin-top:4px;">
+              Registered on: <span id="details-joined">Date</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order History Section -->
+        <h4 style="font-size:14px; font-weight:700; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+          <span>Complete Order History</span>
+          <span id="details-orders-count" style="font-size:12px; font-weight:600; color:var(--text-muted);">0 Orders</span>
+        </h4>
+
+        <div class="table-container" style="max-height:300px; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Order #</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Total (LKR)</th>
+                <th>Placed Date</th>
+              </tr>
+            </thead>
+            <tbody id="details-orders-tbody">
+              <tr><td colspan="5" style="text-align:center; padding:16px;">Loading order history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeUserDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT USER -->
+  <div id="edit-user-modal-overlay" class="modal-overlay">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit User Account</h3>
+        <button class="modal-close-btn" onclick="closeEditUserModal()">✕</button>
+      </div>
+
+      <form id="edit-user-form">
+        <div class="modal-body">
+          <input type="hidden" id="edit-user-id">
+
+          <div class="form-group">
+            <label class="form-label" for="edit-user-name">Full Name *</label>
+            <input type="text" id="edit-user-name" class="form-control" required>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-user-email">Email Address *</label>
+              <input type="email" id="edit-user-email" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="edit-user-phone">Mobile Phone</label>
+              <input type="text" id="edit-user-phone" class="form-control" placeholder="07XXXXXXXX">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="edit-user-role">System Role *</label>
+              <select id="edit-user-role" class="form-control" required>
+                <option value="customer">Customer (Store User)</option>
+                <option value="admin">Administrator (Full Dashboard Access)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="edit-user-status">Account Status *</label>
+              <select id="edit-user-status" class="form-control" required>
+                <option value="active">Active</option>
+                <option value="deactivated">Deactivated (Block Login)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="font-size:12px; color:var(--text-muted); background:#f8fafc; padding:10px; border-radius:6px; border:1px solid var(--border);">
+            ℹ️ <strong>Role Assignment Note:</strong> Granting 'Administrator' provides full management access to foods, orders, and system settings.
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeEditUserModal()">Cancel</button>
+          <button type="submit" id="edit-user-submit-btn" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="../js/products.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/users.js"></script>
+</body>
+</html>

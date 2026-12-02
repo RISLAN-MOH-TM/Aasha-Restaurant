@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Management - Aasha Restaurant Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    .status-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+    }
+    .status-tab {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .status-tab:hover {
+      background: #f1f5f9;
+      color: var(--text-main);
+    }
+    .status-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+    .status-select-inline {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      background: white;
+      cursor: pointer;
+    }
+  </style>
+  <link rel="icon" type="image/png" href="../assets/images/aasha-logo.png">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <img src="../assets/images/aasha-logo.png" alt="Aasha Restaurant" class="sidebar-brand-logo">
+        <div class="brand-info">
+          <h1>Admin Portal</h1>
+          <span>Aasha Restaurant</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main Menu</div>
+        <a href="index.html" class="nav-link">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="foods.html" class="nav-link">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Food Management</span>
+        </a>
+        <a href="users.html" class="nav-link">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>User Management</span>
+        </a>
+        <a href="orders.html" class="nav-link active">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>Order Management</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-user-card">
+          <div class="admin-avatar">A</div>
+          <div class="admin-meta">
+            <div class="admin-meta-name">Admin User</div>
+            <div class="admin-meta-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+          <h2 class="page-title">Order Lifecycle Management</h2>
+        </div>
+        <div class="topbar-right">
+          <button onclick="loadOrders(1)" class="btn btn-secondary btn-sm">Refresh Orders</button>
+          <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        
+        <!-- Status Tabs Bar -->
+        <div class="status-tabs">
+          <button class="status-tab active" onclick="setStatusTab('all')">All Orders</button>
+          <button class="status-tab" onclick="setStatusTab('pending')">Pending</button>
+          <button class="status-tab" onclick="setStatusTab('preparing')">Preparing</button>
+          <button class="status-tab" onclick="setStatusTab('out_for_delivery')">Out for Delivery</button>
+          <button class="status-tab" onclick="setStatusTab('delivered')">Delivered</button>
+          <button class="status-tab" onclick="setStatusTab('cancelled')">Cancelled</button>
+        </div>
+
+        <!-- Filter and Search Toolbar -->
+        <div class="card" style="padding:16px 20px;">
+          <div class="toolbar-bar" style="margin-bottom:0;">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="order-search-input" placeholder="Search order #, customer name, phone or email...">
+            </div>
+
+            <div class="filter-group">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Date From:</label>
+                <input type="date" id="order-date-from" class="form-control" style="padding:7px 10px; width:auto;">
+              </div>
+
+              <div style="display:flex; align-items:center; gap:6px;">
+                <label style="font-size:12px; color:var(--text-muted); font-weight:600;">Date To:</label>
+                <input type="date" id="order-date-to" class="form-control" style="padding:7px 10px; width:auto;">
+              </div>
+
+              <button onclick="applyDateFilter()" class="btn btn-primary btn-sm">Filter</button>
+              <button onclick="resetOrderFilters()" class="btn btn-secondary btn-sm" title="Clear Filters">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="table-container" style="border:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Customer Info</th>
+                  <th>Order Type</th>
+                  <th>Items</th>
+                  <th>Total (LKR)</th>
+                  <th>Lifecycle Status</th>
+                  <th>Placed Time</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body">
+                <tr><td colspan="8" style="text-align:center; padding:32px; color:var(--text-muted);">Loading orders...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div id="orders-pagination" class="pagination-wrapper"></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: ORDER DETAILS & LIFECYCLE CHANGER -->
+  <div id="order-details-modal-overlay" class="modal-overlay">
+    <div class="modal-card" style="max-width: 780px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-order-number" class="modal-title">Order ORD-0000</h3>
+          <div id="modal-order-date" style="font-size:12px; color:var(--text-muted);">Placed on ...</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="modal-order-status-badge" class="badge">Status</span>
+          <button class="modal-close-btn" onclick="closeOrderDetailsModal()">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body" style="padding:20px 24px;">
+        
+        <!-- Status Action Bar (Lifecycle transitions) -->
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px 18px; margin-bottom:18px;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">
+            Update Order Lifecycle State
+          </div>
+          <div id="modal-lifecycle-actions" style="display:flex; flex-wrap:wrap; gap:8px;">
+            <!-- Buttons dynamically generated -->
+          </div>
+        </div>
+
+        <!-- Customer & Delivery Destination Info -->
+        <div class="form-grid-2" style="margin-bottom:18px;">
+          <div style="border:1px solid var(--border); border-radius:8px; padding:14px;">
+            <h4 style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Customer Contact</h4>
+            <div style="font-size:14px; font-weight:700; color:var(--text-main);" id="modal-customer-name">Name</div>
+            <div style="font-size:13px; color:var(--text-muted); margin-top:2px;" id="modal-customer-phone">Phone</div>
+            <div style="font-size:12px; color:var(--text-muted);" id="modal-customer-email">Email</div>
+          </div>
+
+          <div style="border:1px solid var(--border); border-radius:8px; padding:14px;">
+            <h4 style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Fulfillment & Destination</h4>
+            <div style="font-size:13px; font-weight:700; color:var(--text-main); text-transform:capitalize;" id="modal-order-type">Delivery</div>
+            <div style="font-size:13px; color:#334155; margin-top:4px;" id="modal-delivery-address">Address</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Payment: <strong id="modal-payment-method">Cash on Delivery (LKR)</strong></div>
+          </div>
+        </div>
+
+        <!-- Special Notes (if any) -->
+        <div id="modal-notes-container" style="display:none; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 14px; margin-bottom:18px; font-size:13px;">
+          <strong>Special Instructions:</strong> <span id="modal-special-notes"></span>
+        </div>
+
+        <!-- Order Items Breakdown -->
+        <h4 style="font-size:13px; font-weight:700; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Items In This Order</h4>
+        <div class="table-container" style="margin-bottom:18px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Unit Price</th>
+                <th style="text-align:center;">Qty</th>
+                <th style="text-align:right;">Total</th>
+              </tr>
+            </thead>
+            <tbody id="modal-order-items-tbody">
+              <!-- Line items injected via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Financial Summary -->
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:16px; max-width:320px; margin-left:auto;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px; color:var(--text-muted);">
+            <span>Subtotal:</span>
+            <span id="modal-subtotal" style="font-weight:600; color:var(--text-main);">LKR 0.00</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px; color:var(--success);">
+            <span>Discount:</span>
+            <span id="modal-discount">-LKR 0.00</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px; color:var(--text-muted);">
+            <span>Delivery Fee:</span>
+            <span id="modal-delivery-fee">LKR 0.00</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:13px; color:var(--text-muted);">
+            <span>Tax (8%):</span>
+            <span id="modal-tax">LKR 0.00</span>
+          </div>
+          <div style="border-top:1px solid var(--border); padding-top:8px; display:flex; justify-content:space-between; font-size:16px; font-weight:800; color:var(--text-main);">
+            <span>Grand Total:</span>
+            <span id="modal-grand-total">LKR 0.00</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button id="modal-cancel-order-btn" class="btn btn-secondary" style="color:var(--danger); border-color:#fecaca;" onclick="handleModalCancelOrder()">
+          Cancel Order
+        </button>
+        <button class="btn btn-secondary" onclick="closeOrderDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="../js/products.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

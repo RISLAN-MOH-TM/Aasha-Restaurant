@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food & Menu Management - Aasha Restaurant Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" type="image/png" href="../assets/images/aasha-logo.png">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-brand">
+        <img src="../assets/images/aasha-logo.png" alt="Aasha Restaurant" class="sidebar-brand-logo">
+        <div class="brand-info">
+          <h1>Admin Portal</h1>
+          <span>Aasha Restaurant</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main Menu</div>
+        <a href="index.html" class="nav-link">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="foods.html" class="nav-link active">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Food Management</span>
+        </a>
+        <a href="users.html" class="nav-link">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>User Management</span>
+        </a>
+        <a href="orders.html" class="nav-link">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>Order Management</span>
+        </a>
+
+        <div class="nav-section-label">Quick Links</div>
+        <a href="../menu.html" target="_blank" class="nav-link">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          <span>Public Food Menu ↗</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-user-card">
+          <div class="admin-avatar">A</div>
+          <div class="admin-meta">
+            <div class="admin-meta-name">Admin User</div>
+            <div class="admin-meta-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+          <h2 class="page-title">Food & Menu Management</h2>
+        </div>
+        <div class="topbar-right">
+          <button onclick="openCategoryModal()" class="btn btn-secondary">
+            <span>Categories</span>
+          </button>
+          <button onclick="openAddFoodModal()" class="btn btn-primary">
+            <span>+ Add Food Item</span>
+          </button>
+          <button onclick="logout()" class="btn-logout">Logout</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        
+        <!-- Filter and Search Toolbar -->
+        <div class="card" style="padding:16px 20px;">
+          <div class="toolbar-bar" style="margin-bottom:0;">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="food-search-input" placeholder="Search dish name or description...">
+            </div>
+
+            <div class="filter-group">
+              <select id="food-category-filter" class="select-filter">
+                <option value="all">All Categories</option>
+              </select>
+
+              <select id="food-stock-filter" class="select-filter">
+                <option value="all">All Stock Status</option>
+                <option value="1">In Stock Only</option>
+                <option value="0">Out of Stock Only</option>
+              </select>
+
+              <select id="food-sort-filter" class="select-filter">
+                <option value="newest">Newest Added</option>
+                <option value="name-asc">Name (A-Z)</option>
+                <option value="name-desc">Name (Z-A)</option>
+                <option value="price-asc">Price (Low to High)</option>
+                <option value="price-desc">Price (High to Low)</option>
+              </select>
+
+              <button onclick="resetFoodFilters()" class="btn btn-secondary btn-sm" title="Clear Filters">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food Items Table -->
+        <div class="card" style="padding:0; overflow:hidden;">
+          <div class="table-container" style="border:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:70px;">Item</th>
+                  <th>Dish Name & Details</th>
+                  <th>Category</th>
+                  <th>Price (LKR)</th>
+                  <th>Prep Time</th>
+                  <th>Availability</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="foods-table-body">
+                <tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">Loading dishes...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Bar -->
+          <div id="foods-pagination" class="pagination-wrapper"></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT FOOD ITEM -->
+  <div id="food-modal-overlay" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="food-modal-title" class="modal-title">Add Food Item</h3>
+        <button class="modal-close-btn" onclick="closeFoodModal()">✕</button>
+      </div>
+
+      <form id="food-form">
+        <div class="modal-body">
+          <input type="hidden" id="food-id">
+
+          <div class="form-group">
+            <label class="form-label" for="food-name">Dish Name *</label>
+            <input type="text" id="food-name" class="form-control" required placeholder="e.g. Cheese Chicken Kottu">
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="food-category-select">Category *</label>
+              <select id="food-category-select" class="form-control" required>
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="food-price">Price (LKR) *</label>
+              <input type="number" id="food-price" class="form-control" step="0.01" min="1" required placeholder="e.g. 1750.00">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="food-preptime">Preparation Time</label>
+              <input type="text" id="food-preptime" class="form-control" placeholder="e.g. 15-20 mins" value="20-25 mins">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="food-stock-checkbox">Stock Availability</label>
+              <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
+                <label class="switch">
+                  <input type="checkbox" id="food-stock-checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+                <span id="food-stock-label" style="font-size:13px; font-weight:600; color:var(--success);">In Stock</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="food-description">Dish Description & Ingredients</label>
+            <textarea id="food-description" class="form-control" rows="3" placeholder="Brief description of flavours and ingredients..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Dish Image</label>
+
+            <div id="food-image-dropzone" class="image-upload-zone" role="button" tabindex="0" aria-label="Choose a dish image">
+              <input type="file" id="food-image-file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden>
+
+              <div id="food-image-empty" class="image-upload-empty">
+                <div class="image-upload-icon">🖼️</div>
+                <div class="image-upload-copy">
+                  <strong>Click to choose an image</strong>
+                  <span>or drag &amp; drop it here · JPG, PNG, WEBP, GIF (max 5MB)</span>
+                </div>
+                <span class="btn btn-primary btn-sm">Choose Image</span>
+              </div>
+
+              <div id="food-image-preview-wrap" class="image-upload-preview" style="display:none;">
+                <img id="food-image-preview" src="" alt="Dish image preview">
+                <div class="image-upload-preview-meta">
+                  <div class="image-upload-file-info">
+                    <strong id="food-image-filename">Selected image</strong>
+                    <span id="food-image-filesize"></span>
+                  </div>
+                  <div class="image-upload-actions">
+                    <button type="button" id="food-image-change-btn" class="btn btn-secondary btn-sm">Change</button>
+                    <button type="button" id="food-image-remove-btn" class="btn btn-secondary btn-sm" style="color:var(--danger);">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stores the final value: an uploaded data URL or a pasted image URL -->
+            <input type="hidden" id="food-image-url">
+
+            <div class="image-url-toggle-row">
+              <button type="button" id="food-image-url-toggle" class="link-btn">Or paste an image URL instead</button>
+            </div>
+            <div id="food-image-url-wrap" style="display:none; margin-top:8px;">
+              <input type="text" id="food-image-url-input" class="form-control" placeholder="https://... or assets/images/...">
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeFoodModal()">Cancel</button>
+          <button type="submit" id="food-submit-btn" class="btn btn-primary">Save Food Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CATEGORY MANAGEMENT -->
+  <div id="category-modal-overlay" class="modal-overlay">
+    <div class="modal-card" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Manage Food Categories</h3>
+        <button class="modal-close-btn" onclick="closeCategoryModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- New Category Form -->
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:20px;">
+          <h4 id="category-form-heading" style="font-size:13px; font-weight:700; margin-bottom:12px;">Add New Category</h4>
+          <form id="category-form">
+            <input type="hidden" id="category-id">
+            <div class="form-grid-2">
+              <div class="form-group" style="margin-bottom:10px;">
+                <label class="form-label" for="cat-name">Category Name *</label>
+                <input type="text" id="cat-name" class="form-control" required placeholder="e.g. Traditional Breads">
+              </div>
+              <div class="form-group" style="margin-bottom:10px;">
+                <label class="form-label" for="cat-order">Display Order</label>
+                <input type="number" id="cat-order" class="form-control" value="0" placeholder="e.g. 1">
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label class="form-label" for="cat-desc">Description</label>
+              <input type="text" id="cat-desc" class="form-control" placeholder="Short description...">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+              <button type="button" id="cat-cancel-edit-btn" class="btn btn-secondary btn-sm" style="display:none;" onclick="cancelCategoryEdit()">Cancel Edit</button>
+              <button type="submit" id="cat-submit-btn" class="btn btn-primary btn-sm">+ Save Category</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Categories Table -->
+        <h4 style="font-size:13px; font-weight:700; margin-bottom:8px;">Current Menu Categories</h4>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Category Name</th>
+                <th>Dishes Count</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="categories-table-body">
+              <tr><td colspan="4" style="text-align:center; padding:16px;">Loading categories...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeCategoryModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="../js/products.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/foods.js"></script>
+</body>
+</html>

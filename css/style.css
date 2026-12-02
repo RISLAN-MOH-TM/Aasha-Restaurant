@@ -1,0 +1,641 @@
+/* ==========================================================================
+   Aasha Restaurant - Premium Food Ordering Website Stylesheet
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+  --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+
+  --color-primary: #FF5A1F;
+  --color-primary-hover: #E4480E;
+  --color-primary-light: #FFF0EB;
+  --color-secondary: #0F172A;
+  --color-accent: #E11D48;
+  --color-cream: #FDFBF7;
+  --color-cream-card: #FAF6ED;
+  --color-border: #F1EAD9;
+  --color-charcoal: #1E293B;
+  --color-muted: #64748B;
+  --color-success: #10B981;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+header>div>div>a>img[alt="Aasha Restaurant"] {
+  display: block;
+  width: auto;
+  max-width: 150px;
+  max-height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.nav-menu-toggle {
+  display: none;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  letter-spacing: -0.02em;
+}
+
+.font-serif-title {
+  font-family: var(--font-serif);
+}
+
+@media (max-width: 1023px) {
+  header>div>div>a>img[alt="Aasha Restaurant"] {
+    height: 44px !important;
+    max-height: 44px;
+    max-width: min(112px, calc(100vw - 205px));
+  }
+
+  header>div>div.flex.items-center.justify-between.h-20>div:last-child {
+    gap: 6px !important;
+  }
+
+  .nav-auth-anonymous,
+  .nav-favourites-link,
+  .header-mobile-hide {
+    display: none !important;
+  }
+
+  .header-auth-links>*,
+  .header-mobile-links>* {
+    display: none !important;
+  }
+
+  .nav-user-name {
+    display: none !important;
+  }
+
+  .nav-cart-link {
+    order: 1;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .nav-auth-container {
+    order: 2;
+  }
+
+  .nav-search-link {
+    order: 3;
+  }
+
+  .nav-menu-toggle {
+    display: flex !important;
+    order: 4;
+    width: 40px !important;
+    height: 40px !important;
+    flex: 0 0 40px !important;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px !important;
+    position: relative;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  }
+
+  .nav-menu-toggle:hover {
+    border-color: #FF5A1F !important;
+    background: rgba(255, 90, 31, 0.08);
+  }
+
+  .nav-user-dropdown-wrapper>button {
+    gap: 0 !important;
+    padding: 4px !important;
+  }
+
+  #nav-dropdown-chevron {
+    display: none;
+  }
+
+  .header-checkout-progress {
+    display: none !important;
+  }
+
+  #mobile-menu {
+    position: fixed !important;
+    top: 84px !important;
+    left: 12px !important;
+    right: 12px !important;
+    max-width: 520px;
+    margin-left: auto;
+    z-index: 60;
+    max-height: calc(100vh - 98px) !important;
+    overflow-y: auto;
+    border-radius: 1.5rem !important;
+    padding: 1rem !important;
+    background: rgba(14, 14, 18, 0.94) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.78) !important;
+    color: #E4E4E7;
+    animation: drawerPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  header:not(.sticky) {
+    position: relative;
+  }
+
+  #mobile-menu.hidden {
+    display: none !important;
+  }
+
+  #mobile-menu:not(.hidden) {
+    display: block;
+  }
+}
+
+/* ==========================================================================
+   Shared Trending Desktop Pill Nav, Animated Hamburger & Frosted Drawer
+   ========================================================================== */
+.chamfer-btn {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.chamfer-btn-lg {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+
+.nav-pill-group {
+  border-radius: 9999px;
+  padding: 5px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+body:not(.home-dark) .nav-pill-group {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(120, 53, 15, 0.12);
+  box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
+}
+
+body:not(.home-dark) .nav-pill-link {
+  color: #334155;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+body:not(.home-dark) .nav-pill-link:hover {
+  color: #0F172A;
+  background: rgba(255, 90, 31, 0.09);
+}
+
+body:not(.home-dark) .nav-pill-link.active {
+  background: #FF5A1F;
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 6px 16px -4px rgba(255, 90, 31, 0.45);
+}
+
+.hamburger-lines {
+  width: 18px;
+  height: 13px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.hamburger-lines span {
+  display: block;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #0F172A;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, width 0.25s ease, background-color 0.25s ease;
+  transform-origin: center;
+}
+
+.hamburger-lines span:nth-child(1) {
+  width: 18px;
+}
+
+.hamburger-lines span:nth-child(2) {
+  width: 13px;
+  background-color: #FF5A1F;
+}
+
+.hamburger-lines span:nth-child(3) {
+  width: 18px;
+}
+
+#mobile-menu-btn[aria-expanded="true"] {
+  border-color: rgba(255, 90, 31, 0.75) !important;
+  background: rgba(255, 90, 31, 0.16) !important;
+}
+
+#mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+#mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+
+#mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+@keyframes drawerPop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#mobile-menu a {
+  color: #E4E4E7;
+}
+
+.nav-mobile-auth-container>div {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 0.75rem !important;
+  margin-top: 0.35rem;
+}
+
+.nav-mobile-auth-container .text-slate-900,
+.nav-mobile-auth-container .text-slate-800 {
+  color: #FFFFFF !important;
+}
+
+.nav-mobile-auth-container .border-slate-200 {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.nav-mobile-auth-container .border-slate-100 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F5EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Interactive Card Effects */
+.food-card {
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -8px rgba(255, 90, 31, 0.12), 0 6px 16px -4px rgba(15, 23, 42, 0.06);
+}
+
+/* Badge Glow & Pulse */
+.badge-pulse {
+  animation: pulseSlow 2.5s infinite;
+}
+
+@keyframes pulseSlow {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+/* Toast Container */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-msg {
+  pointer-events: auto;
+  min-width: 280px;
+  max-width: 420px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #0F172A;
+  color: #FFFFFF;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast-msg.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-success {
+  border-left: 4px solid #10B981;
+}
+
+.toast-error {
+  border-left: 4px solid #EF4444;
+}
+
+.toast-info {
+  border-left: 4px solid #FF5A1F;
+}
+
+/* Category Pill Active State */
+.cat-pill.active {
+  background-color: #FF5A1F !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(255, 90, 31, 0.35);
+  border-color: #FF5A1F !important;
+}
+
+/* Custom Checkbox / Radio styling */
+.custom-checkbox:checked {
+  background-color: #FF5A1F;
+  border-color: #FF5A1F;
+}
+
+/* Order timeline styling */
+.timeline-step {
+  position: relative;
+}
+
+.timeline-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: calc(50% + 20px);
+  right: calc(-50% + 20px);
+  height: 3px;
+  background-color: #E2E8F0;
+  z-index: 0;
+}
+
+.timeline-step.completed:not(:last-child)::after {
+  background-color: #FF5A1F;
+}
+
+@media (max-width: 768px) {
+  .timeline-step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+/* Modal styling */
+.modal-backdrop {
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+/* Button micro-interactions */
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Visible Keyboard Focus for Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   All-Device Responsive Scroll Animations & Navigation Aids
+   ========================================================================== */
+:root {
+  --scroll-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-duration: 900ms;
+  --reveal-y: 38px;
+  --reveal-x: 42px;
+  --reveal-scale: 0.93;
+}
+
+/* Tablet tuning */
+@media (max-width: 1023px) {
+  :root {
+    --reveal-duration: 780ms;
+    --reveal-y: 28px;
+    --reveal-x: 26px;
+    --reveal-scale: 0.94;
+  }
+}
+
+/* Mobile tuning: clearly perceptible yet responsive, vertical-only fallback to prevent horizontal overflow */
+@media (max-width: 767px) {
+  :root {
+    --reveal-duration: 650ms;
+    --reveal-y: 22px;
+    --reveal-x: 0px;
+    --reveal-scale: 0.95;
+  }
+}
+
+main,
+section,
+footer {
+  overflow-x: clip;
+}
+
+/* Top Scroll Progress Indicator */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 70;
+  background: linear-gradient(90deg, #FF5A1F 0%, #F59E0B 60%, #E11D48 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  opacity: 0;
+}
+
+#scroll-progress-bar.active {
+  opacity: 1;
+}
+
+/* Sticky Header Scroll State */
+header.header-scrolled {
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.14);
+  border-bottom-color: rgba(245, 158, 11, 0.22);
+}
+
+/* Scroll Reveal Base & Variants */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y), 0);
+  transition:
+    opacity var(--reveal-duration) var(--scroll-ease),
+    transform var(--reveal-duration) var(--scroll-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal[data-scroll="fade-down"] {
+  transform: translate3d(0, calc(var(--reveal-y) * -1), 0);
+}
+
+.scroll-reveal[data-scroll="fade-left"] {
+  transform: translate3d(calc(var(--reveal-x) * -1), var(--reveal-y), 0);
+}
+
+.scroll-reveal[data-scroll="fade-right"] {
+  transform: translate3d(var(--reveal-x), var(--reveal-y), 0);
+}
+
+.scroll-reveal[data-scroll="zoom-in"] {
+  transform: translate3d(0, 12px, 0) scale(var(--reveal-scale));
+}
+
+.scroll-reveal[data-scroll="fade"] {
+  transform: none;
+}
+
+@media (min-width: 768px) {
+  .scroll-reveal[data-scroll="fade-left"] {
+    transform: translate3d(calc(var(--reveal-x) * -1), 0, 0);
+  }
+
+  .scroll-reveal[data-scroll="fade-right"] {
+    transform: translate3d(var(--reveal-x), 0, 0);
+  }
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* Floating Back-to-Top Button (Responsive across Mobile, Tablet, Desktop) */
+#scroll-top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background: #0F172A;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 45;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 14px, 0) scale(0.9);
+  transition: opacity 0.25s ease, transform 0.3s var(--scroll-ease), background-color 0.2s ease, visibility 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+#scroll-top-btn:hover {
+  background: #FF5A1F;
+  transform: translate3d(0, -2px, 0) scale(1.04);
+}
+
+#scroll-top-btn:active {
+  transform: scale(0.94);
+}
+
+@media (min-width: 768px) {
+  #scroll-top-btn {
+    right: 24px;
+    bottom: 24px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* Respect User Accessibility Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal[data-scroll] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .badge-pulse {
+    animation: none !important;
+  }
+
+  #scroll-progress-bar {
+    transition: none !important;
+  }
+}
