@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login - Aasha Restaurant Sri Lanka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/aasha-logo.png">
+</head>
+<body class="bg-[#FDFBF7] text-slate-800 flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-amber-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="/" class="flex items-center gap-3 group">
+          <img src="../assets/images/aasha-logo.png" alt="Aasha Restaurant" class="h-14 sm:h-16 w-auto group-hover:scale-[1.03] transition-transform">
+        </a>
+
+        <div class="header-auth-links flex items-center gap-4 text-xs font-semibold">
+          <span class="text-slate-500 hidden sm:inline">New to Aasha Restaurant?</span>
+          <a href="/register" class="px-5 py-2.5 rounded-full bg-[#FF5A1F] hover:bg-[#E4480E] text-white shadow-md transition-all">
+            Register
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN CONTAINER -->
+  <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-amber-100 shadow-xl p-8 space-y-6" data-scroll="zoom-in">
+      
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 rounded-2xl bg-orange-100 text-[#FF5A1F] flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="log-in" class="w-6 h-6"></i>
+        </div>
+        <h1 class="text-2xl font-extrabold text-slate-950 font-serif-title">Welcome Back</h1>
+        <p class="text-xs text-slate-500">Log in using your registered Email, Sri Lankan Mobile, or Admin Username.</p>
+      </div>
+
+      <div id="login-alert" class="p-3 rounded-xl text-xs font-semibold hidden"></div>
+
+      <form id="login-form" class="space-y-4">
+        
+        <!-- Identifier Input (Username, Email OR Mobile) -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+            Username, Email or Sri Lankan Mobile *
+          </label>
+          <div class="relative">
+            <i data-lucide="user-check" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="login-identifier" required placeholder="admin, email or 07XXXXXXXX"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#FF5A1F] focus:bg-white">
+          </div>
+          <span id="err-login-id" class="text-[11px] text-rose-500 hidden mt-1"></span>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">Password *</label>
+            <a href="/forgot-password" class="text-[11px] text-[#FF5A1F] font-bold hover:underline">Forgot Password?</a>
+          </div>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="password" id="login-password" required placeholder="Enter password"
+              class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#FF5A1F] focus:bg-white">
+            <button type="button" onclick="togglePassVisibility('login-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <span id="err-login-pass" class="text-[11px] text-rose-500 hidden mt-1"></span>
+        </div>
+
+        <!-- Remember Me Checkbox -->
+        <div class="flex items-center justify-between pt-1">
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input type="checkbox" id="login-remember" checked class="w-4 h-4 text-[#FF5A1F] rounded focus:ring-orange-500">
+            <span class="text-xs text-slate-600 font-medium">Remember me on this browser</span>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="btn-submit-login" class="w-full py-3.5 rounded-2xl bg-[#FF5A1F] hover:bg-[#E4480E] text-white font-extrabold text-sm shadow-xl shadow-orange-500/25 transition-all btn-press flex items-center justify-center gap-2">
+          <span>Sign In to Aasha Restaurant</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+
+      </form>
+
+      <div class="text-center pt-2 border-t border-slate-100 text-xs text-slate-500">
+        Don't have an account yet? 
+        <a href="/register" class="text-[#FF5A1F] font-bold hover:underline ml-1">Register now</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 text-sm mt-auto border-t border-slate-900 py-6 text-center text-xs">
+    © 2026 Aasha Restaurant Kandy • Sri Lanka. All rights reserved.
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/products.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    function togglePassVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.innerHTML = '<i data-lucide="eye-off" class="w-4 h-4 text-slate-600"></i>';
+      } else {
+        inp.type = "password";
+        btn.innerHTML = '<i data-lucide="eye" class="w-4 h-4 text-slate-400"></i>';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // If already logged in, redirect appropriately
+      if (Auth.isLoggedIn()) {
+        const user = Auth.getCurrentUser();
+        if (user && user.role === "admin") {
+          window.location.href = "admin/index.html";
+          return;
+        }
+        const urlParams = new URLSearchParams(window.location.search);
+        const redir = urlParams.get("redirect") || sessionStorage.getItem("foodora_redirect_after_login") || "index.html";
+        sessionStorage.removeItem("foodora_redirect_after_login");
+        window.location.href = redir;
+        return;
+      }
+
+      // Pre-populate if just registered
+      const urlParams = new URLSearchParams(window.location.search);
+      const redirectTarget = urlParams.get("redirect") || sessionStorage.getItem("foodora_redirect_after_login");
+      if (redirectTarget) {
+        document.querySelectorAll('a[href="/register"]').forEach(link => {
+          link.href = `register.html?redirect=${encodeURIComponent(redirectTarget)}`;
+        });
+      }
+      if (urlParams.get("registered") === "true") {
+        const alertEl = document.getElementById("login-alert");
+        alertEl.className = "p-3 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 block";
+        alertEl.textContent = "Registration successful! Please login with your new credentials.";
+      }
+      if (urlParams.get("identifier")) {
+        document.getElementById("login-identifier").value = decodeURIComponent(urlParams.get("identifier"));
+      }
+
+      const form = document.getElementById("login-form");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const id = document.getElementById("login-identifier").value.trim();
+        const pass = document.getElementById("login-password").value;
+        const remember = document.getElementById("login-remember").checked;
+
+        const res = await Auth.login(id, pass, remember);
+
+        if (res.success) {
+          showToast(res.message, "success", 2500);
+
+          // Route to Admin Dashboard or Customer destination
+          let target = res.redirectUrl || "index.html";
+          if (!res.isAdmin) {
+            target = urlParams.get("redirect") || sessionStorage.getItem("foodora_redirect_after_login") || "index.html";
+            sessionStorage.removeItem("foodora_redirect_after_login");
+          }
+
+          setTimeout(() => {
+            window.location.href = target;
+          }, 800);
+        } else {
+          showToast(res.message, "error", 4000);
+          const alertEl = document.getElementById("login-alert");
+          alertEl.className = "p-3 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 block";
+          alertEl.textContent = res.message;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Details & Meal Customizer - Aasha Restaurant Kandy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/aasha-logo.png">
+</head>
+<body class="bg-[#FDFBF7] text-slate-800 flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-amber-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="/" class="flex items-center gap-3 group">
+          <img src="../assets/images/aasha-logo.png" alt="Aasha Restaurant" class="h-14 sm:h-16 w-auto group-hover:scale-[1.03] transition-transform">
+        </a>
+
+        <nav class="nav-pill-group hidden lg:flex items-center gap-1 text-xs xl:text-sm font-semibold">
+          <a href="/" class="nav-pill-link">Home</a>
+          <a href="/menu" class="nav-pill-link active">Menu</a>
+          <a href="/about" class="nav-pill-link">About</a>
+          <a href="/contact" class="nav-pill-link">Contact</a>
+          <a href="/favourites" class="nav-pill-link">Favourites</a>
+          <a href="/my-account" class="nav-pill-link">My Account</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="/favourites" class="nav-favourites-link w-10 h-10 rounded-full border border-slate-200 bg-white flex items-center justify-center text-slate-600 hover:text-rose-500 relative">
+            <i data-lucide="heart" class="w-5 h-5"></i>
+            <span class="nav-fav-count absolute -top-1 -right-1 w-5 h-5 bg-rose-500 text-white rounded-full text-[10px] font-bold items-center justify-center hidden">0</span>
+          </a>
+          <a href="/cart" class="nav-cart-link flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FF5A1F] text-white hover:bg-[#E4480E] shadow-md btn-press">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="font-bold text-xs uppercase tracking-wider hidden sm:inline">Cart</span>
+            <span class="nav-cart-count bg-white text-[#FF5A1F] w-5 h-5 rounded-full text-xs font-black flex items-center justify-center">0</span>
+          </a>
+
+          <!-- Dynamic Auth Container -->
+          <div class="nav-auth-container"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="bg-white border-b border-amber-900/5 py-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 text-xs font-medium text-slate-500">
+      <a href="/" class="hover:text-[#FF5A1F]">Home</a>
+      <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+      <a href="/menu" class="hover:text-[#FF5A1F]">Menu</a>
+      <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+      <span id="breadcrumb-food-name" class="text-slate-900 font-bold">Food Details</span>
+    </div>
+  </div>
+
+  <!-- MAIN PRODUCT DETAILS & CUSTOMIZER CONTAINER -->
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+    
+    <div id="product-not-found" class="hidden text-center py-20">
+      <h2 class="text-2xl font-bold text-slate-900">Food Item Not Found</h2>
+      <p class="text-sm text-slate-500 mt-2 mb-6">The requested food item does not exist or has been removed from the catalog.</p>
+      <a href="/menu" class="px-6 py-3 rounded-full bg-[#FF5A1F] text-white text-xs font-bold hover:bg-[#E4480E]">
+        Return to Food Menu
+      </a>
+    </div>
+
+    <div id="product-detail-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      
+      <!-- Left Column: Large Image & Quick Facts -->
+      <div class="lg:col-span-6 space-y-6" data-scroll="fade-left">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-slate-100 border-4 border-white aspect-[4/3] sm:aspect-square">
+          <div id="detail-image-box" class="w-full h-full"></div>
+          
+          <div class="absolute top-4 left-4 flex gap-2">
+            <span id="detail-badge-veg" class="text-white text-xs font-bold px-3 py-1 rounded-full shadow-md"></span>
+            <span id="detail-badge-popular" class="bg-[#FF5A1F] text-white text-xs font-black uppercase px-3 py-1 rounded-full shadow-md hidden">Popular</span>
+          </div>
+
+          <button id="detail-fav-btn" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/90 backdrop-blur-md shadow-lg flex items-center justify-center text-slate-400 hover:text-rose-500 transition-colors">
+            <i data-lucide="heart" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-amber-100 shadow-sm">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">Fresh Kitchen Ingredients</h3>
+          <div id="detail-ingredients-list" class="flex flex-wrap gap-2">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-amber-50/50 border border-amber-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#FF5A1F] flex items-center justify-center">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[11px] text-slate-500 font-bold uppercase block">Prep Time</span>
+              <span id="detail-preptime" class="text-sm font-extrabold text-slate-900">-</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50/50 border border-amber-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[11px] text-slate-500 font-bold uppercase block">Energy</span>
+              <span id="detail-calories" class="text-sm font-extrabold text-slate-900">-</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Product Info, Customizer Form & Real-Time LKR Price -->
+      <div class="lg:col-span-6 space-y-6" data-scroll="fade-right" data-scroll-delay="100">
+        
+        <div>
+          <div class="flex items-center gap-2 text-xs font-bold text-[#FF5A1F] uppercase tracking-wider mb-2">
+            <span id="detail-category">Category</span>
+            <span>•</span>
+            <span class="flex items-center gap-1 text-slate-700">★ <span id="detail-rating">4.9</span> (<span id="detail-reviews">140</span> reviews)</span>
+          </div>
+
+          <h1 id="detail-name" class="text-3xl sm:text-4xl font-extrabold text-slate-950 font-serif-title leading-tight">Food Name</h1>
+          <p id="detail-description" class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">Description goes here.</p>
+        </div>
+
+        <!-- CUSTOMIZATION BOX -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-amber-100 shadow-xl space-y-6">
+          
+          <div class="border-b border-slate-100 pb-4">
+            <h3 class="font-extrabold text-lg text-slate-900 font-serif-title">Customize Your Meal</h3>
+          </div>
+
+          <!-- Section 1: Size Selection -->
+          <div id="custom-size-container" class="hidden space-y-3">
+            <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider">Select Size / Portion</label>
+            <div id="custom-size-options" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+          <!-- Section 2: Removals / Preferences -->
+          <div id="custom-removals-container" class="space-y-3">
+            <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider">Kitchen Preferences & Spice Level</label>
+            <div id="custom-removals-options" class="space-y-2">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+          <!-- Special Kitchen Instructions -->
+          <div class="space-y-2">
+            <label for="detail-special-notes" class="block text-xs font-bold text-slate-800 uppercase tracking-wider">
+              Special Instructions
+            </label>
+            <textarea id="detail-special-notes" rows="2" placeholder="e.g. Extra spicy chicken gravy, pack seeni sambol separately..."
+              class="w-full p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 focus:outline-none focus:border-[#FF5A1F]"></textarea>
+          </div>
+
+          <!-- Quantity Selector & Real-Time Price Total -->
+          <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+            
+            <div class="flex items-center border border-slate-200 rounded-2xl bg-slate-50 p-1">
+              <button id="qty-decrease" class="w-10 h-10 rounded-xl bg-white hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700 shadow-sm">
+                -
+              </button>
+              <span id="qty-display" class="w-12 text-center font-extrabold text-base text-slate-900">1</span>
+              <button id="qty-increase" class="w-10 h-10 rounded-xl bg-white hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700 shadow-sm">
+                +
+              </button>
+            </div>
+
+            <div class="text-right">
+              <span class="text-xs text-slate-400 font-bold block uppercase">Calculated Total</span>
+              <span id="detail-total-price" class="text-2xl sm:text-3xl font-black text-slate-950 font-serif-title">LKR 0.00</span>
+            </div>
+
+          </div>
+
+          <!-- Add to Cart Action Button -->
+          <button id="add-to-cart-submit" class="w-full py-4 rounded-2xl bg-[#FF5A1F] hover:bg-[#E4480E] text-white font-extrabold text-base shadow-xl shadow-orange-500/25 flex items-center justify-center gap-3 transition-all btn-press">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span>Add to Cart • <span id="btn-total-price">LKR 0.00</span></span>
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 text-sm mt-auto border-t border-slate-900 py-8 text-center text-xs">
+    © 2026 Aasha Restaurant Kandy • All amounts in LKR
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/products.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/favourites.js"></script>
+  <script>
+    let currentProduct = null;
+    let selectedQuantity = 1;
+    let selectedSize = null;
+    let selectedRemovals = [];
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      await loadManagedProductImages();
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get("id") || "norm-chicken-kurma"; // default to Chicken Kuruma
+      currentProduct = getProductById(productId);
+
+      if (!currentProduct) {
+        document.getElementById("product-not-found").classList.remove("hidden");
+        document.getElementById("product-detail-layout").classList.add("hidden");
+        return;
+      }
+
+      initProductDetails(currentProduct);
+      setupCustomizerListeners();
+      recalculatePrice();
+    });
+
+    function initProductDetails(p) {
+      document.title = `${p.name} - Aasha Restaurant Kandy`;
+      document.getElementById("breadcrumb-food-name").textContent = p.name;
+      document.getElementById("detail-image-box").innerHTML = renderFoodPlaceholder(p.category, p.name, "w-full h-full min-h-[300px] sm:min-h-[420px]", p.image);
+      document.getElementById("detail-name").textContent = p.name;
+      document.getElementById("detail-category").textContent = p.category;
+      document.getElementById("detail-description").textContent = p.description;
+      document.getElementById("detail-rating").textContent = p.rating;
+      document.getElementById("detail-reviews").textContent = p.reviewsCount;
+      document.getElementById("detail-preptime").textContent = p.prepTime;
+      document.getElementById("detail-calories").textContent = p.calories;
+
+      const vegBadge = document.getElementById("detail-badge-veg");
+      if (p.isVeg) {
+        vegBadge.className = "bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md";
+        vegBadge.textContent = "100% Vegetarian";
+      } else {
+        vegBadge.className = "bg-slate-900/90 text-white text-xs font-medium px-3 py-1 rounded-full shadow-md";
+        vegBadge.textContent = "Non-Veg";
+      }
+
+      if (p.isPopular) {
+        document.getElementById("detail-badge-popular").classList.remove("hidden");
+      }
+
+      const favBtn = document.getElementById("detail-fav-btn");
+      Favourites.renderButtonState(favBtn, p.id);
+      favBtn.onclick = () => {
+        Favourites.toggle(p.id);
+        Favourites.renderButtonState(favBtn, p.id);
+      };
+
+      const ingContainer = document.getElementById("detail-ingredients-list");
+      ingContainer.innerHTML = p.ingredients.map(ing => `
+        <span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
+          ${ing}
+        </span>
+      `).join("");
+
+      // Sizes if available
+      const sizeContainer = document.getElementById("custom-size-container");
+      const sizeOptions = document.getElementById("custom-size-options");
+      if (p.customizations && p.customizations.sizes && p.customizations.sizes.length > 0) {
+        sizeContainer.classList.remove("hidden");
+        selectedSize = p.customizations.sizes[0];
+        sizeOptions.innerHTML = p.customizations.sizes.map((s) => `
+          <label class="size-radio-label border rounded-2xl p-3 flex flex-col items-center justify-center cursor-pointer transition-all ${s.id === selectedSize.id ? 'border-[#FF5A1F] bg-orange-50/50 text-[#FF5A1F]' : 'border-slate-200 hover:border-slate-300'}">
+            <input type="radio" name="product_size" value="${s.id}" class="hidden" ${s.id === selectedSize.id ? 'checked' : ''}>
+            <span class="text-xs font-extrabold text-slate-900">${s.name}</span>
+            <span class="text-[11px] text-slate-500 font-medium mt-0.5">${s.priceDelta === 0 ? 'Standard' : s.priceDelta > 0 ? `+${formatPrice(s.priceDelta)}` : formatPrice(s.priceDelta)}</span>
+          </label>
+        `).join("");
+
+        document.querySelectorAll('input[name="product_size"]').forEach(radio => {
+          radio.addEventListener("change", (e) => {
+            const found = p.customizations.sizes.find(s => s.id === e.target.value);
+            if (found) {
+              selectedSize = found;
+              document.querySelectorAll('.size-radio-label').forEach(lbl => {
+                lbl.classList.remove('border-[#FF5A1F]', 'bg-orange-50/50', 'text-[#FF5A1F]');
+                lbl.classList.add('border-slate-200');
+              });
+              e.target.closest('label').classList.add('border-[#FF5A1F]', 'bg-orange-50/50', 'text-[#FF5A1F]');
+              e.target.closest('label').classList.remove('border-slate-200');
+              recalculatePrice();
+            }
+          });
+        });
+      }
+
+      // Removals
+      const removalsContainer = document.getElementById("custom-removals-options");
+      if (p.customizations && p.customizations.removals && p.customizations.removals.length > 0) {
+        removalsContainer.innerHTML = p.customizations.removals.map(rem => `
+          <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50/40 cursor-pointer select-none">
+            <input type="checkbox" data-id="${rem.id}" data-name="${rem.name}" class="removal-checkbox w-4 h-4 text-slate-700 rounded focus:ring-slate-500">
+            <span class="text-xs font-medium text-slate-700">${rem.name}</span>
+          </label>
+        `).join("");
+
+        document.querySelectorAll('.removal-checkbox').forEach(chk => {
+          chk.addEventListener("change", () => {
+            collectRemovals();
+          });
+        });
+      } else {
+        document.getElementById("custom-removals-container").classList.add("hidden");
+      }
+    }
+
+    function collectRemovals() {
+      selectedRemovals = [];
+      document.querySelectorAll('.removal-checkbox:checked').forEach(chk => {
+        selectedRemovals.push(chk.getAttribute('data-name'));
+      });
+    }
+
+    function recalculatePrice() {
+      if (!currentProduct) return;
+      let unit = currentProduct.price;
+
+      if (selectedSize && selectedSize.priceDelta) {
+        unit += selectedSize.priceDelta;
+      }
+
+      const total = unit * selectedQuantity;
+
+      document.getElementById("detail-total-price").textContent = formatPrice(total);
+      document.getElementById("btn-total-price").textContent = formatPrice(total);
+    }
+
+    function setupCustomizerListeners() {
+      const decBtn = document.getElementById("qty-decrease");
+      const incBtn = document.getElementById("qty-increase");
+      const qtyDisplay = document.getElementById("qty-display");
+
+      decBtn.addEventListener("click", () => {
+        if (selectedQuantity > 1) {
+          selectedQuantity--;
+          qtyDisplay.textContent = selectedQuantity;
+          recalculatePrice();
+        }
+      });
+
+      incBtn.addEventListener("click", () => {
+        if (selectedQuantity < 20) {
+          selectedQuantity++;
+          qtyDisplay.textContent = selectedQuantity;
+          recalculatePrice();
+        }
+      });
+
+      document.getElementById("add-to-cart-submit").addEventListener("click", () => {
+        let unit = currentProduct.price;
+        if (selectedSize && selectedSize.priceDelta) {
+          unit += selectedSize.priceDelta;
+        }
+        const customIdParts = [
+          currentProduct.id,
+          selectedSize ? selectedSize.id : 'std',
+          ...selectedRemovals.sort()
+        ];
+        const compositeCartItemId = customIdParts.join("_");
+
+        const specialNotes = document.getElementById("detail-special-notes").value.trim();
+
+        const cartItem = {
+          cartItemId: compositeCartItemId,
+          productId: currentProduct.id,
+          name: currentProduct.name,
+          image: currentProduct.image,
+          basePrice: currentProduct.price,
+          unitPrice: unit,
+          quantity: selectedQuantity,
+          selectedSize: selectedSize,
+          customizations: [],
+          removals: selectedRemovals,
+          specialInstructions: specialNotes
+        };
+
+        Cart.addItem(cartItem);
+
+        setTimeout(() => {
+          window.location.href = "cart.html";
+        }, 500);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Account - Aasha Restaurant Sri Lanka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/aasha-logo.png">
+</head>
+
+<body class="bg-[#FDFBF7] text-slate-800 flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-amber-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="/" class="flex items-center gap-3 group">
+          <img src="../assets/images/aasha-logo.png" alt="Aasha Restaurant"
+            class="h-14 sm:h-16 w-auto group-hover:scale-[1.03] transition-transform">
+        </a>
+
+        <nav class="nav-pill-group hidden lg:flex items-center gap-1 text-xs xl:text-sm font-semibold">
+          <a href="/" class="nav-pill-link">Home</a>
+          <a href="/menu" class="nav-pill-link">Menu</a>
+          <a href="/about" class="nav-pill-link">About</a>
+          <a href="/contact" class="nav-pill-link">Contact</a>
+          <a href="/favourites" class="nav-pill-link">Favourites</a>
+          <a href="/my-account" class="nav-pill-link active">My Account</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="/cart"
+            class="nav-cart-link flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FF5A1F] text-white hover:bg-[#E4480E] shadow-md btn-press">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="font-bold text-xs uppercase tracking-wider hidden sm:inline">Cart</span>
+            <span
+              class="nav-cart-count bg-white text-[#FF5A1F] w-5 h-5 rounded-full text-xs font-black flex items-center justify-center">0</span>
+          </a>
+
+          <!-- Dynamic Auth Container -->
+          <div class="nav-auth-container"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ACCOUNT PAGE MAIN -->
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <!-- Left Profile Sidebar -->
+      <div class="lg:col-span-4 space-y-6" data-scroll="fade-left">
+
+        <!-- Profile Overview Card -->
+        <div class="bg-white rounded-3xl border border-amber-100 p-6 sm:p-8 shadow-sm text-center">
+          <div class="relative w-24 h-24 mx-auto mb-4">
+            <div id="profile-avatar"
+              class="w-24 h-24 rounded-full bg-gradient-to-br from-[#FF5A1F] to-amber-500 text-white flex items-center justify-center font-extrabold text-3xl border-4 border-orange-100 shadow-md mx-auto">
+              KJ</div>
+            <span
+              class="absolute bottom-0 right-0 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-white text-[10px]">✓</span>
+          </div>
+
+          <h2 id="profile-name" class="text-xl font-extrabold text-slate-950 font-serif-title">Customer Name</h2>
+          <span
+            class="inline-block px-3 py-0.5 rounded-full bg-orange-100 text-[#FF5A1F] text-xs font-bold mt-1">Verified
+            Sri Lankan Customer</span>
+
+          <div class="mt-6 pt-6 border-t border-slate-100 text-left space-y-3 text-xs">
+            <div class="flex items-center gap-3 text-slate-600">
+              <i data-lucide="mail" class="w-4 h-4 text-slate-400"></i>
+              <span id="profile-email">email@example.lk</span>
+            </div>
+            <div class="flex items-center gap-3 text-slate-600">
+              <i data-lucide="phone" class="w-4 h-4 text-slate-400"></i>
+              <span id="profile-phone">+94 77 123 4567</span>
+            </div>
+            <div class="flex items-start gap-3 text-slate-600">
+              <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
+              <span id="profile-address">18 Dalada Veediya, Kandy</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 space-y-2">
+            <button onclick="Auth.logout()"
+              class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition-all flex items-center justify-center gap-2">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span>Logout of Account</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Quick Summary Stats -->
+        <div class="bg-white rounded-3xl border border-amber-100 p-6 shadow-sm grid grid-cols-2 gap-4 text-center">
+          <div class="p-3 bg-amber-50/50 rounded-2xl">
+            <span id="stat-orders-count" class="block text-2xl font-black text-slate-900">0</span>
+            <span class="text-[11px] text-slate-500 font-medium">Orders Placed</span>
+          </div>
+          <div class="p-3 bg-amber-50/50 rounded-2xl">
+            <span id="stat-favs-count" class="block text-2xl font-black text-slate-900">0</span>
+            <span class="text-[11px] text-slate-500 font-medium">Saved Favourites</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Tabs (Edit Profile, Change Password, Saved Addresses, Order History) -->
+      <div class="lg:col-span-8 space-y-8" data-scroll="fade-right" data-scroll-delay="100">
+
+        <!-- SECTION 1: EDIT PROFILE & ACCOUNT DETAILS -->
+        <div class="bg-white rounded-3xl border border-amber-100 p-6 sm:p-8 shadow-sm space-y-5" data-scroll="fade-up">
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+            <h3 class="font-extrabold text-lg text-slate-900 font-serif-title flex items-center gap-2">
+              <i data-lucide="user-cog" class="w-5 h-5 text-[#FF5A1F]"></i>
+              <span>Edit Customer Profile</span>
+            </h3>
+          </div>
+
+          <form id="edit-profile-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Full Name</label>
+                <input type="text" id="edit-name" required
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#FF5A1F]">
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Email
+                  Address</label>
+                <input type="email" id="edit-email" required
+                  class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#FF5A1F]">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Sri Lankan Mobile
+                Number</label>
+              <input type="tel" id="edit-mobile" required placeholder="07XXXXXXXX or +947XXXXXXXX"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#FF5A1F] font-mono">
+              <span class="text-[10px] text-slate-400">Used for courier delivery updates and mobile login.</span>
+            </div>
+
+            <button type="submit"
+              class="px-6 py-2.5 rounded-xl bg-[#FF5A1F] hover:bg-[#E4480E] text-white font-bold text-xs shadow-md transition-all">
+              Save Profile Changes
+            </button>
+          </form>
+        </div>
+
+        <!-- SECTION 2: Change Password -->
+        <div class="bg-white rounded-3xl border border-amber-100 p-6 sm:p-8 shadow-sm space-y-5" data-scroll="fade-up">
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+            <h3 class="font-extrabold text-lg text-slate-900 font-serif-title flex items-center gap-2">
+              <i data-lucide="key-round" class="w-5 h-5 text-amber-600"></i>
+              <span>Change Password</span>
+            </h3>
+
+          </div>
+
+          <form id="change-pass-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Current
+                  Password</label>
+                <input type="password" id="cur-pass" required placeholder="••••••••"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#FF5A1F]">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">New Password</label>
+                <input type="password" id="new-pass" required placeholder="Min 6 chars"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#FF5A1F]">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Confirm New</label>
+                <input type="password" id="confirm-new-pass" required placeholder="Repeat"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#FF5A1F]">
+              </div>
+            </div>
+
+            <button type="submit"
+              class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all">
+              Update Password
+            </button>
+          </form>
+        </div>
+
+        <!-- SECTION 3: SAVED DELIVERY ADDRESSES -->
+        <div class="bg-white rounded-3xl border border-amber-100 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+            <h3 class="font-extrabold text-lg text-slate-900 font-serif-title flex items-center gap-2">
+              <i data-lucide="map-pinned" class="w-5 h-5 text-emerald-600"></i>
+              <span>Saved Delivery Addresses</span>
+            </h3>
+            <button onclick="toggleNewAddressForm()"
+              class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-xs font-bold transition-all flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Add New Address</span>
+            </button>
+          </div>
+
+          <!-- Add Address Form (Hidden by default) -->
+          <form id="new-address-form" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <h4 class="text-xs font-bold text-slate-900 uppercase">Add Delivery Address</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Label (e.g. Home, Office)</label>
+                <input type="text" id="new-addr-label" required placeholder="Apartment"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Street Address</label>
+                <input type="text" id="new-addr-street" required placeholder="45 Peradeniya Road"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs">
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">City / Kandy District</label>
+              <input type="text" id="new-addr-city" required placeholder="Kandy"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs">
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">Save
+                Address</button>
+              <button type="button" onclick="toggleNewAddressForm()"
+                class="text-xs text-slate-500 hover:underline">Cancel</button>
+            </div>
+          </form>
+
+          <!-- Address List -->
+          <div id="addresses-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- SECTION 4: ORDER HISTORY & REORDER -->
+        <div id="section-orders" class="bg-white rounded-3xl border border-amber-100 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="border-b border-slate-100 pb-3 flex items-center justify-between">
+            <h3 class="font-extrabold text-lg text-slate-900 font-serif-title flex items-center gap-2">
+              <i data-lucide="receipt" class="w-5 h-5 text-amber-600"></i>
+              <span>Past Orders & Bills</span>
+            </h3>
+            <span class="text-xs text-slate-400">All amounts in LKR</span>
+          </div>
+
+          <div id="orders-empty-state" class="hidden text-center py-8">
+            <p class="text-xs text-slate-500 mb-3">No orders placed yet.</p>
+            <a href="/menu" class="px-5 py-2.5 rounded-full bg-[#FF5A1F] text-white text-xs font-bold">Start First
+              Order</a>
+          </div>
+
+          <div id="orders-history-list" class="space-y-4">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 text-sm mt-auto border-t border-slate-900 py-8 text-center text-xs">
+    © 2026 Aasha Restaurant Kandy • Sri Lanka. All rights reserved. Management
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/products.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/orders.js"></script>
+  <script src="../js/favourites.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Protect account page: requires login
+      if (!Auth.isLoggedIn()) {
+        Auth.requireAuth("my-account.html");
+        return;
+      }
+
+      loadAccountData();
+      renderAddresses();
+      renderOrdersHistory();
+      setupFormListeners();
+    });
+
+    function loadAccountData() {
+      const user = Auth.getCurrentUser();
+      if (!user) return;
+
+      document.getElementById("profile-name").textContent = user.name;
+      document.getElementById("profile-email").textContent = user.email;
+      document.getElementById("profile-phone").textContent = user.mobile.startsWith("0") ? "+94 " + user.mobile.substring(1) : user.mobile;
+
+      const prof = FoodoraStorage.get("profile", {});
+      if (prof.defaultAddress) {
+        document.getElementById("profile-address").textContent = `${prof.defaultAddress}${prof.city ? ", " + prof.city : ""}`;
+      }
+
+      // Pre-fill edit form
+      document.getElementById("edit-name").value = user.name;
+      document.getElementById("edit-email").value = user.email;
+      document.getElementById("edit-mobile").value = user.mobile;
+
+      // Stats
+      const orders = Orders.getAll();
+      const favs = Favourites.getAll();
+      document.getElementById("stat-orders-count").textContent = orders.length;
+      document.getElementById("stat-favs-count").textContent = favs.length;
+    }
+
+    function toggleNewAddressForm() {
+      const f = document.getElementById("new-address-form");
+      f.classList.toggle("hidden");
+    }
+
+    function renderAddresses() {
+      const list = Auth.getAddresses();
+      const container = document.getElementById("addresses-list");
+      if (!container) return;
+
+      container.innerHTML = list.map(addr => `
+        <div class="p-4 rounded-2xl border ${addr.isDefault ? 'border-[#FF5A1F] bg-orange-50/30' : 'border-slate-200 bg-white'} space-y-1 relative group">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-slate-900">${addr.label}</span>
+            ${addr.isDefault ? '<span class="text-[10px] font-bold text-[#FF5A1F] bg-orange-100 px-2 py-0.5 rounded">Default</span>' : ''}
+          </div>
+          <p class="text-xs text-slate-600">${addr.street}</p>
+          <p class="text-xs font-semibold text-slate-700">${addr.city}</p>
+          <div class="pt-2 flex items-center gap-3">
+            <button onclick="handleDeleteAddress('${addr.id}')" class="text-[11px] text-rose-500 hover:underline">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleDeleteAddress(id) {
+      if (confirm("Delete this saved address?")) {
+        Auth.deleteAddress(id);
+        renderAddresses();
+        showToast("Address deleted", "info");
+      }
+    }
+
+    function setupFormListeners() {
+      // Edit Profile
+      const editForm = document.getElementById("edit-profile-form");
+      editForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("edit-name").value.trim();
+        const email = document.getElementById("edit-email").value.trim();
+        const mobile = document.getElementById("edit-mobile").value.trim();
+
+        const res = Auth.updateProfile(name, email, mobile);
+        if (res.success) {
+          showToast(res.message, "success");
+          loadAccountData();
+          renderNavAuth();
+        } else {
+          showToast(res.message, "error");
+        }
+      });
+
+      // Change Password
+      const passForm = document.getElementById("change-pass-form");
+      passForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cur = document.getElementById("cur-pass").value;
+        const newP = document.getElementById("new-pass").value;
+        const conf = document.getElementById("confirm-new-pass").value;
+
+        const res = Auth.changePassword(cur, newP, conf);
+        if (res.success) {
+          showToast(res.message, "success");
+          passForm.reset();
+        } else {
+          showToast(res.message, "error");
+        }
+      });
+
+      // New Address
+      const addrForm = document.getElementById("new-address-form");
+      addrForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const label = document.getElementById("new-addr-label").value.trim();
+        const street = document.getElementById("new-addr-street").value.trim();
+        const city = document.getElementById("new-addr-city").value.trim();
+
+        Auth.saveAddress({ label, street, city, isDefault: false });
+        addrForm.reset();
+        addrForm.classList.add("hidden");
+        renderAddresses();
+        showToast("New delivery address saved!", "success");
+      });
+    }
+
+    function renderOrdersHistory() {
+      const orders = Orders.getAll();
+      const emptyState = document.getElementById("orders-empty-state");
+      const listContainer = document.getElementById("orders-history-list");
+
+      if (orders.length === 0) {
+        emptyState.classList.remove("hidden");
+        listContainer.innerHTML = "";
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      listContainer.innerHTML = orders.map(order => `
+        <div class="rounded-2xl border border-amber-100/90 bg-[#FAF6ED]/40 p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-amber-100 pb-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-black text-slate-900 font-mono text-xs">${order.orderId}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${order.status === 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-orange-100 text-[#FF5A1F]'}">
+                  ${order.status}
+                </span>
+              </div>
+              <span class="text-[10px] text-slate-400 block">${order.date}</span>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-black text-slate-900 font-serif-title">${formatPrice(order.total)}</span>
+            </div>
+          </div>
+
+          <div class="space-y-1 text-xs text-slate-700">
+            ${order.items.map(it => `
+              <div class="flex justify-between">
+                <span>${it.quantity}x ${it.name}</span>
+                <span class="font-semibold">${formatPrice(it.unitPrice * it.quantity)}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="pt-2 border-t border-amber-100 flex items-center justify-end gap-2">
+            <a href="confirmation.html?orderId=${encodeURIComponent(order.orderId)}" class="px-3 py-1.5 rounded-xl border border-amber-200 bg-white hover:bg-amber-50 text-slate-800 font-bold text-xs">
+              View Bill
+            </a>
+            <button onclick="Orders.reorder('${order.orderId}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">
+              Reorder
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      if (window.lucide) lucide.createIcons();
+    }
+  </script>
+</body>
+
+</html>

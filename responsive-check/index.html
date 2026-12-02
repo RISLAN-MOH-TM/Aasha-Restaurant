@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Check Harness</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: ui-sans-serif, system-ui, sans-serif; background: #0b1120; color: #e2e8f0; }
+  #bar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; background: #111827; border-bottom: 1px solid #1f2937; }
+  #bar label { font-size: 12px; color: #94a3b8; }
+  #bar select, #bar input, #bar button { font: inherit; font-size: 13px; padding: 7px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; }
+  #bar button { background: #ea580c; border-color: #ea580c; color: #fff; font-weight: 700; cursor: pointer; }
+  #stage { padding: 18px; display: flex; justify-content: center; overflow: auto; }
+  iframe { border: 0; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.55); border-radius: 6px; }
+  #report { position: fixed; right: 12px; bottom: 12px; z-index: 30; width: 360px; max-height: 46vh; overflow: auto; background: rgba(15,23,42,.97); border: 1px solid #334155; border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.5; }
+  #report h3 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #f59e0b; }
+  #report .ok { color: #34d399; }
+  #report .bad { color: #f87171; }
+  #report ul { margin: 6px 0 0; padding-left: 16px; }
+  #report li { margin-bottom: 4px; word-break: break-word; }
+  #status { font-size: 12px; color: #94a3b8; }
+  .warn { color: #fbbf24; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <label for="page">Page</label>
+  <select id="page">
+    <option value="index.html">Home</option>
+    <option value="menu.html">Menu</option>
+    <option value="food-details.html?id=norm-faluda">Food details</option>
+    <option value="cart.html">Cart</option>
+    <option value="checkout.html">Checkout</option>
+    <option value="confirmation.html">Confirmation</option>
+    <option value="about.html">About</option>
+    <option value="contact.html">Contact</option>
+    <option value="favourites.html">Favourites</option>
+    <option value="my-account.html">My account</option>
+    <option value="login.html">Login</option>
+    <option value="register.html">Register</option>
+    <option value="forgot-password.html">Forgot password</option>
+    <option value="admin/index.html">Admin dashboard</option>
+    <option value="admin/foods.html">Admin foods</option>
+    <option value="admin/orders.html">Admin orders</option>
+    <option value="admin/users.html">Admin users</option>
+  </select>
+  <label for="width">Width</label>
+  <input id="width" type="number" value="375" min="280" max="1600" step="1">
+  <button id="load">Load</button>
+  <button id="scan">Scan</button>
+  <span id="status"></span>
+</div>
+<div id="stage">
+  <iframe id="frame" src="index.html" width="375" height="900" title="Responsive preview"></iframe>
+</div>
+<div id="report">
+  <h3>Layout report</h3>
+  <div id="report-body">Press <b>Scan</b> to check this page.</div>
+</div>
+<script>
+  const frame = document.getElementById("frame");
+  const pageSel = document.getElementById("page");
+  const widthInput = document.getElementById("width");
+  const statusEl = document.getElementById("status");
+  const reportBody = document.getElementById("report-body");
+
+  function setFrame() {
+    const url = pageSel.value;
+    const w = Math.max(280, Math.min(1600, Number(widthInput.value) || 375));
+    widthInput.value = w;
+    statusEl.textContent = "Loading " + url + " at " + w + "px…";
+    frame.width = w;
+    frame.src = url;
+    frame.onload = () => {
+      statusEl.textContent = url + " @ " + w + "px";
+      // small delay so page scripts can render dynamic content
+      setTimeout(scan, 350);
+    };
+  }
+
+  function describe(el) {
+    const cls = (el.getAttribute("class") || "").split(/\s+/).filter(Boolean).slice(0, 4).join(".");
+    return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (cls ? "." + cls : "");
+  }
+
+  function scan() {
+    let doc, win;
+    try {
+      doc = frame.contentDocument;
+      win = frame.contentWindow;
+    } catch (e) {
+      reportBody.innerHTML = '<span class="bad">Cross-origin frame: cannot inspect.</span>';
+      return;
+    }
+    if (!doc || !doc.body) {
+      reportBody.innerHTML = '<span class="bad">No document loaded.</span>';
+      return;
+    }
+
+    const vw = frame.clientWidth;
+    const de = doc.documentElement;
+    const scrollW = Math.max(de.scrollWidth, doc.body.scrollWidth);
+    const overflow = scrollW - vw;
+
+    const offenders = [];
+    const nodes = doc.body.querySelectorAll("*");
+    for (const el of nodes) {
+      const r = el.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) continue;
+      if (r.right <= vw + 1.5 && r.left >= -1.5) continue;
+      const cs = win.getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.display === "none") continue;
+      // Ignore elements clipped by a scroll/hidden ancestor.
+      let clipped = false;
+      let p = el.parentElement;
+      while (p && p !== doc.body) {
+        const pcs = win.getComputedStyle(p);
+        if (["hidden", "clip", "auto", "scroll"].includes(pcs.overflowX)) { clipped = true; break; }
+        p = p.parentElement;
+      }
+      if (clipped) continue;
+      offenders.push({
+        el: describe(el),
+        left: Math.round(r.left),
+        right: Math.round(r.right),
+        width: Math.round(r.width),
+        text: (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 48)
+      });
+      if (offenders.length >= 14) break;
+    }
+
+    // Header / nav presence at mobile width
+    const header = doc.querySelector("header");
+    const hamburger = doc.getElementById("mobile-menu-btn");
+    const desktopNav = doc.querySelector("header nav.hidden");
+    const navHidden = desktopNav ? win.getComputedStyle(desktopNav).display === "none" : null;
+
+    const lines = [];
+    if (overflow > 1) {
+      lines.push('<div class="bad"><b>Horizontal overflow: ' + overflow + 'px</b> (scrollWidth ' + scrollW + ' vs viewport ' + vw + ')</div>');
+    } else {
+      lines.push('<div class="ok"><b>No horizontal overflow</b> (viewport ' + vw + 'px)</div>');
+    }
+    lines.push('<div>Page height: ' + Math.round(de.scrollHeight) + 'px</div>');
+    if (header) {
+      lines.push('<div>Mobile hamburger: ' + (hamburger ? (win.getComputedStyle(hamburger).display === "none" ? '<span class="warn">hidden</span>' : '<span class="ok">visible</span>') : '<span class="warn">missing</span>') + ' · desktop nav hidden: ' + (navHidden === null ? "n/a" : (navHidden ? '<span class="ok">yes</span>' : '<span class="bad">no</span>')) + '</div>');
+    }
+    if (offenders.length) {
+      lines.push('<div class="bad" style="margin-top:6px"><b>Elements past the viewport:</b></div><ul>');
+      for (const o of offenders) {
+        lines.push('<li><code>' + o.el + '</code> [' + o.left + '→' + o.right + 'px] ' + o.text + '</li>');
+      }
+      lines.push('</ul>');
+    }
+    reportBody.innerHTML = lines.join("");
+
+    return {
+      url: pageSel.value,
+      width: vw,
+      scrollWidth: scrollW,
+      overflow,
+      pageHeight: Math.round(de.scrollHeight),
+      hamburger: hamburger ? win.getComputedStyle(hamburger).display !== "none" : false,
+      navHidden,
+      offenders
+    };
+  }
+
+  window.scanFrame = scan;
+
+  // Programmatic audit: loads a page in a hidden iframe at a width and returns the report.
+  window.auditPage = function (url, width) {
+    return new Promise((resolve) => {
+      const f = document.createElement("iframe");
+      f.style.position = "absolute";
+      f.style.left = "-99999px";
+      f.style.top = "0";
+      f.width = width;
+      f.height = 900;
+      f.src = url;
+      f.onload = () => {
+        setTimeout(() => {
+          let result;
+          try {
+            const doc = f.contentDocument;
+            const win = f.contentWindow;
+            const vw = f.clientWidth;
+            const de = doc.documentElement;
+            const scrollW = Math.max(de.scrollWidth, doc.body.scrollWidth);
+            const offenders = [];
+            for (const el of doc.body.querySelectorAll("*")) {
+              const r = el.getBoundingClientRect();
+              if (r.width <= 0 || r.height <= 0) continue;
+              if (r.right <= vw + 1.5 && r.left >= -1.5) continue;
+              const cs = win.getComputedStyle(el);
+              if (cs.visibility === "hidden" || cs.display === "none") continue;
+              let clipped = false;
+              let p = el.parentElement;
+              while (p && p !== doc.body) {
+                const pcs = win.getComputedStyle(p);
+                if (["hidden", "clip", "auto", "scroll"].includes(pcs.overflowX)) { clipped = true; break; }
+                p = p.parentElement;
+              }
+              if (clipped) continue;
+              offenders.push({
+                el: el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (el.className && typeof el.className === "string" ? "." + el.className.split(/\s+/).filter(Boolean).slice(0, 3).join(".") : ""),
+                left: Math.round(r.left),
+                right: Math.round(r.right),
+                width: Math.round(r.width),
+                text: (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 50)
+              });
+              if (offenders.length >= 14) break;
+            }
+            const hamburger = doc.getElementById("mobile-menu-btn");
+            const desktopNav = doc.querySelector("header nav");
+            result = {
+              url,
+              width: vw,
+              scrollWidth: scrollW,
+              overflow: scrollW - vw,
+              pageHeight: Math.round(de.scrollHeight),
+              hamburger: hamburger ? win.getComputedStyle(hamburger).display !== "none" : false,
+              navHidden: desktopNav ? win.getComputedStyle(desktopNav).display === "none" : null,
+              offenders
+            };
+          } catch (e) {
+            result = { url, width, error: String(e) };
+          }
+          f.remove();
+          resolve(result);
+        }, 400);
+      };
+      document.body.appendChild(f);
+    });
+  };
+
+  document.getElementById("load").addEventListener("click", setFrame);
+  document.getElementById("scan").addEventListener("click", scan);
+  pageSel.addEventListener("change", setFrame);
+  widthInput.addEventListener("change", setFrame);
+  setFrame();
+</script>
+</body>
+</html>

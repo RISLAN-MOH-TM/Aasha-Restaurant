@@ -18,13 +18,13 @@
   <header class="sticky top-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-amber-900/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <a href="index.html" class="flex items-center gap-3 group">
+        <a href="/" class="flex items-center gap-3 group">
           <img src="assets/images/aasha-logo.png" alt="Aasha Restaurant" class="h-14 sm:h-16 w-auto group-hover:scale-[1.03] transition-transform">
         </a>
 
         <div class="header-auth-links flex items-center gap-4 text-xs font-semibold">
           <span class="text-slate-500 hidden sm:inline">Already have an account?</span>
-          <a href="login.html" class="px-5 py-2.5 rounded-full border border-slate-200 hover:border-[#FF5A1F] text-slate-800 hover:text-[#FF5A1F] transition-all">
+          <a href="/login" class="px-5 py-2.5 rounded-full border border-slate-200 hover:border-[#FF5A1F] text-slate-800 hover:text-[#FF5A1F] transition-all">
             Login
           </a>
         </div>
@@ -141,7 +141,7 @@
 
       <div class="text-center pt-2 border-t border-slate-100 text-xs text-slate-500">
         Already have an account? 
-        <a href="login.html" class="text-[#FF5A1F] font-bold hover:underline ml-1">Login here</a>
+        <a href="/login" class="text-[#FF5A1F] font-bold hover:underline ml-1">Login here</a>
       </div>
 
     </div>
@@ -174,7 +174,7 @@
       const redirectTarget = urlParams.get("redirect") || sessionStorage.getItem("foodora_redirect_after_login");
 
       if (redirectTarget) {
-        document.querySelectorAll('a[href="login.html"]').forEach(link => {
+        document.querySelectorAll('a[href="/login"]').forEach(link => {
           link.href = `login.html?redirect=${encodeURIComponent(redirectTarget)}`;
         });
       }
