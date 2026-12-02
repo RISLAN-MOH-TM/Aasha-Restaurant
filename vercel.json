@@ -1,17 +1,7 @@
 {
   "version": 2,
   "framework": null,
-  "installCommand": "cd backend && npm install",
-  "buildCommand": "cd backend && npm install",
   "outputDirectory": ".",
   "cleanUrls": true,
-  "trailingSlash": false,
-  "functions": {
-    "backend/api/index.js": {
-      "runtime": "nodejs22.x"
-    }
-  },
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "/backend/api/index.js" }
-  ]
+  "trailingSlash": false
 }

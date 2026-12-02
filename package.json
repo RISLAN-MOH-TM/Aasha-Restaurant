@@ -1,12 +1,5 @@
 {
   "name": "aasha-restaurant",
   "version": "1.0.0",
-  "description": "Aasha Restaurant - Frontend static site with Express API backend",
-  "scripts": {
-    "build": "cd backend && npm install",
-    "vercel-build": "cd backend && npm install"
-  },
-  "engines": {
-    "node": "22.x"
-  }
+  "description": "Aasha Restaurant - Static frontend website"
 }
