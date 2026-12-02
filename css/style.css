@@ -301,23 +301,16 @@ body:not(.home-dark) .nav-pill-link.active {
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Hide scrollbar on all devices while keeping scroll functional */
+html,
+body {
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* IE / Edge */
 }
 
-::-webkit-scrollbar-track {
-  background: #F8F5EE;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;               /* Chrome / Safari / Opera */
 }
 
 /* Interactive Card Effects */
