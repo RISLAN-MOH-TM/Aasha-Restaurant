@@ -7,6 +7,6 @@
     "vercel-build": "cd backend && npm install"
   },
   "engines": {
-    "node": "20.x"
+    "node": "22.x"
   }
 }
